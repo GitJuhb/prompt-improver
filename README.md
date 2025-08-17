@@ -1,6 +1,30 @@
 # 🤖 Prompt Improver
 
-Invisible clipboard tool that automatically improves your prompts using Claude Sonnet 4.
+Invisible clipboard tool that automatically improves your prompts using Claude Opus 4.1.
+
+## ⚠️ Platform Compatibility
+
+**✅ Currently Works On:**
+- **Linux** (fully functional with all features)
+
+**⚠️ Partial Support:**
+- **macOS/Windows** - Core API functionality works, but missing dependencies for:
+  - GUI components (requires `iced` framework)
+  - System tray integration (requires `tray_icon` crate) 
+  - Global hotkey support (requires `global_hotkey` crate)
+
+**🔧 To Make Cross-Platform:**
+1. Add missing dependencies to `Cargo.toml`:
+   ```toml
+   iced = "0.12"
+   tray_icon = "0.14"
+   global_hotkey = "0.5"
+   ```
+2. Handle platform-specific system tray implementations
+3. Add conditional compilation for OS-specific hotkey systems
+4. Test clipboard functionality on target platforms
+
+**Current recommendation:** Use on Linux, or contribute cross-platform fixes!
 
 ## ✨ How It Works
 
@@ -33,7 +57,7 @@ Your clipboard becomes:
 
 ## 📊 Features
 
-- **Claude Sonnet 4** - Latest AI model
+- **Claude Opus 4.1** - Latest AI model
 - **Instant replacement** - No manual steps
 - **Toast notifications** - Visual feedback
 - **Token tracking** - Shows usage in notifications
@@ -58,9 +82,16 @@ pi-build   # Build release version
 ## 🔧 Architecture
 
 - **Rust** - Zero-overhead performance
-- **No GUI** - Minimal resource usage
+- **Headless mode** - Core functionality works cross-platform
+- **GUI mode** - Linux-only (requires additional dependencies)
 - **Clipboard monitoring** - Efficient polling
-- **Claude Sonnet 4 API** - State-of-the-art AI
+- **Claude Opus 4.1 API** - State-of-the-art AI
+
+### Available Modes
+- **Headless** (`cargo run --bin main_headless`) - CLI-only, works on all platforms
+- **Trigger** (`cargo run --bin prompt-improver`) - Clipboard monitoring (main mode)
+- **GUI** (`cargo run --bin main`) - Linux-only with system tray
+- **Simple GUI** (`cargo run --bin main_simple`) - Basic interface
 
 ## 📝 Tips
 
