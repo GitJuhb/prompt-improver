@@ -1,0 +1,7 @@
+/target
+/result
+/result-*
+Cargo.lock
+.direnv
+.env
+config.toml

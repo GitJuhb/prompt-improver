@@ -1,0 +1,52 @@
+[package]
+name = "prompt-improver"
+version = "0.1.0"
+edition = "2021"
+authors = ["Jordan"]
+description = "AI-powered prompt improvement tool using Claude API"
+license = "MIT"
+
+[dependencies]
+# Async Runtime
+tokio = { version = "1.41", features = ["full"] }
+
+# HTTP Client for API
+reqwest = { version = "0.12", features = ["json", "rustls-tls"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Validation
+garde = { version = "0.20", features = ["derive", "regex"] }
+
+# Clipboard
+arboard = "3.4"
+
+# Configuration
+toml = "0.8"
+directories = "5.0"
+
+# Error Handling
+anyhow = "1.0"
+thiserror = "2.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Environment variables
+dotenvy = "0.15"
+
+[[bin]]
+name = "prompt-improver"
+path = "src/main_trigger.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
